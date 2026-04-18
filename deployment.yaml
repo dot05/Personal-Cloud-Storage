@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-storage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-storage
+  template:
+    metadata:
+      labels:
+        app: cloud-storage
+    spec:
+      containers:
+      - name: cloud-storage
+        image: 492851/cloud-storage:v1
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: cloud-volume
+          mountPath: /cloud
+      volumes:
+      - name: cloud-volume
+        hostPath:
+          path: /cloud
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-storage-service
+spec:
+  type: NodePort
+  selector:
+    app: cloud-storage
+  ports:
+  - port: 80
+    targetPort: 80
+    nodePort: 30008
+
+
+
+
+
+
+
+
+
+
+
+
